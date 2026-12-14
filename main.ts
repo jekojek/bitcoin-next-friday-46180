@@ -48,6 +48,12 @@ if (text.includes('\n')) {
   console.error('gate fail: entry must be one line');
   process.exit(1);
 }
+// Revision after kit check: also reject control characters, which the
+// character-count gate alone would let through into the judged line.
+if (/[\u0000-\u001f\u007f]/.test(text)) {
+  console.error('gate fail: entry contains control characters');
+  process.exit(1);
+}
 if (!/^BTC \$\d{2},\d{3} on Friday, Dec 18:/.test(text)) {
   console.error('gate fail: line must open with one exact BTC USD number and the Friday date');
   process.exit(1);
